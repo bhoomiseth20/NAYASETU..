@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – NAYA SETU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#060F1E', 900: '#0A192F', 800: '#0F2544', 700: '#1A365D' },
+            saffron: { 600: '#C2410C', 500: '#EA580C', 400: '#FB923C', 50: '#FFF7ED' }
+          },
+          fontFamily: { display: ['"Plus Jakarta Sans"', 'sans-serif'], sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+    try { if (localStorage.getItem('nayaSetuTheme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+  </script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; overflow: hidden; }
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col justify-between bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 transition-colors" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <header class="bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-8 h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYrxgBmhweSB7c1UyDzwTgHv19uaQS9uwJE80xhF6ihQz6T8tWW1eiJezJ-9Jnh1ENeWPZ1ikg_l3kuI-JrOAoxZuXArXPkYK89F5J3u78X5Ae827LJg1sfKWhbMQ_khlhMFXObg3b-WRiEfa-8cSFfyTCyvFpxt20pivxyGugJP1Bp6llAWUPcer3KKb-g4AYD7lGZ2qi8UuhsQVrG_Q3zzh1j9ESC29u2GE3RaopmSkn3P4" alt="NAYA SETU Logo" class="h-14 w-auto object-contain drop-shadow-sm" data-stitch-original-src="e683103f3fe1d5e0===public/img/logo-cutout.png">
+      <span class="font-display font-extrabold text-xl text-navy-800 dark:text-white">NAYA SETU</span>
+    </a>
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-navy-800 dark:hover:text-white flex items-center gap-1">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span> Back to Home
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <!-- Left Clean Photo Panel -->
+      <div class="md:col-span-5 relative h-56 md:h-auto overflow-hidden bg-slate-100 dark:bg-slate-800">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnNkcqbLf9dDFO5Wmp2kCgyoPu3N-HihpJpcCCKApmP03HpALel2GpqwZRHHAu5gW-M5RC8IfVG4BIkJDD2uvWzj1lmZkQKjfHUcDwiSEjbewuBfwxDOzBEJcuGUzC8KU53JJw_3hp8eb9TtpEIZXqQ79bGBo_xVWVJOzSvenW_LBLNby6-pq6n0VVTap_T2yKQOLmufnh3tVayCSxJe1KA-R2Vi4m3ufc1x7IRqVgrE8irg" alt="NAYA SETU Consumer Portal" class="w-full h-full md:absolute md:inset-0 object-cover object-center" data-stitch-original-src="083d838400cf4cef===public/img/login_hero.jpg">
+      </div>
+
+      <!-- Right Form -->
+      <div class="md:col-span-7 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-navy-900 dark:text-white">Sign in to your account</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">New to NAYA SETU? <a href="signup.html" class="text-saffron-600 dark:text-saffron-400 font-semibold hover:underline">Create an account</a></p>
+
+        <div id="auth-alert" class="hidden mt-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2"></div>
+
+        <form id="login-form" class="mt-5 space-y-4" novalidate>
+          <div>
+            <label for="login-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+            <input id="login-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="login-password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Password</label>
+              <button type="button" id="forgot-btn" class="text-xs font-semibold text-saffron-600 dark:text-saffron-400 hover:underline">Forgot Password?</button>
+            </div>
+            <div class="relative">
+              <input id="login-password" type="password" required minlength="6" placeholder="Enter your password" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800">
+              <button type="button" id="toggle-pwd" aria-label="Show or hide password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 dark:bg-saffron-600 dark:hover:bg-orange-700 text-white font-semibold text-sm transition-colors shadow-sm">
+            Login
+          </button>
+        </form>
+
+        <div class="my-5 flex items-center gap-3">
+          <div class="h-px flex-1 bg-slate-200 dark:bg-slate-700"></div>
+          <span class="text-[11px] font-medium text-slate-400 uppercase">or</span>
+          <div class="h-px flex-1 bg-slate-200 dark:bg-slate-700"></div>
+        </div>
+
+        <button type="button" id="google-login-btn" class="w-full py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <p class="mt-4 text-[11px] text-slate-400 text-center">
+          Backend &amp; Google OAuth status: <span id="oauth-status" class="font-semibold text-slate-500">Checking backend configuration...</span>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgot-modal" class="hidden fixed inset-0 z-50 bg-navy-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="font-display font-bold text-lg text-navy-900">Reset your password</h3>
+      <p class="text-xs text-slate-500 mt-1">Enter your registered email address to request a password reset link.</p>
+      <input id="forgot-email" type="email" placeholder="you@example.com" class="mt-4 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+      <p id="forgot-msg" class="hidden mt-2 text-xs font-medium"></p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button type="button" id="forgot-close" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600">Cancel</button>
+        <button type="button" id="forgot-send" class="px-4 py-2 rounded-lg bg-navy-800 text-white text-xs font-semibold">Send Reset Link</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Backend & OAuth Integration Config (Set real values when deploying backend)
+    const NAYA_SETU_CONFIG = {
+      API_BASE_URL: (function () { try { return localStorage.getItem('nayaSetuApiBase') || window.NAYA_SETU_API_BASE || 'https://nyayasetu-zyr1.onrender.com'; } catch (e) { return 'https://nyayasetu-zyr1.onrender.com'; } })(),
+      GOOGLE_CLIENT_ID: (function () { try { return window.NAYA_SETU_GOOGLE_CLIENT_ID || ''; } catch (e) { return ''; } })()
+    };
+
+    const statusEl = document.getElementById('oauth-status');
+    if (statusEl) {
+      if (NAYA_SETU_CONFIG.API_BASE_URL) {
+        statusEl.textContent = NAYA_SETU_CONFIG.GOOGLE_CLIENT_ID ? 'Live API & Google OAuth Connected' : 'Backend API Connected (Google OAuth optional)';
+        statusEl.className = 'font-semibold text-emerald-600';
+      } else {
+        statusEl.textContent = 'Backend API URL not configured';
+        statusEl.className = 'font-semibold text-amber-600';
+      }
+    }
+
+    const alertBox = document.getElementById('auth-alert');
+    function showAlert(type, msg) {
+      alertBox.className = `mt-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2 ${
+        type === 'error' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+      }`;
+      alertBox.innerHTML = `<span class="material-symbols-outlined text-[16px]">${type === 'error' ? 'error' : 'check_circle'}</span><span>${msg}</span>`;
+      alertBox.classList.remove('hidden');
+    }
+
+    // Show/Hide Password
+    const pwdInput = document.getElementById('login-password');
+    const toggleBtn = document.getElementById('toggle-pwd');
+    toggleBtn.addEventListener('click', () => {
+      const isPwd = pwdInput.type === 'password';
+      pwdInput.type = isPwd ? 'text' : 'password';
+      toggleBtn.querySelector('span').textContent = isPwd ? 'visibility_off' : 'visibility';
+    });
+
+    // Email/Password Login
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = pwdInput.value;
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return showAlert('error', 'Please enter a valid email address.');
+      }
+      if (password.length < 6) {
+        return showAlert('error', 'Password must be at least 6 characters.');
+      }
+      if (!NAYA_SETU_CONFIG.API_BASE_URL) {
+        return showAlert('error', 'Backend API is not configured. Please set API_BASE_URL to connect /api/auth/login.');
+      }
+
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Signing in...';
+      try {
+        const res = await fetch(`${NAYA_SETU_CONFIG.API_BASE_URL}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || data.error || 'Invalid credentials');
+        if (data.token) {
+          try { localStorage.setItem('nayaSetuToken', data.token); } catch (err) {}
+        }
+        showAlert('success', 'Login successful! Redirecting to your Dashboard...');
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 500);
+      } catch (err) {
+        showAlert('error', err.message || 'Login failed. Please check your credentials.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+
+    // Google OAuth Handler
+    document.getElementById('google-login-btn').addEventListener('click', () => {
+      if (!NAYA_SETU_CONFIG.GOOGLE_CLIENT_ID) {
+        showAlert('error', 'Google OAuth is not connected yet. Set GOOGLE_CLIENT_ID and backend /api/auth/google endpoint to enable live Google Sign-In.');
+        return;
+      }
+      window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(NAYA_SETU_CONFIG.GOOGLE_CLIENT_ID)}&redirect_uri=${encodeURIComponent(window.location.origin + '/dashboard.html')}&response_type=code&scope=openid%20email%20profile`;
+    });
+
+    // Forgot Password Modal
+    const modal = document.getElementById('forgot-modal');
+    document.getElementById('forgot-btn').addEventListener('click', () => modal.classList.remove('hidden'));
+    document.getElementById('forgot-close').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('forgot-send').addEventListener('click', async () => {
+      const fEmail = document.getElementById('forgot-email').value.trim();
+      const fMsg = document.getElementById('forgot-msg');
+      const sendBtn = document.getElementById('forgot-send');
+      fMsg.classList.remove('hidden');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail)) {
+        fMsg.className = 'mt-2 text-xs font-medium text-red-600';
+        fMsg.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      if (!NAYA_SETU_CONFIG.API_BASE_URL) {
+        fMsg.className = 'mt-2 text-xs font-medium text-red-600';
+        fMsg.textContent = 'Backend API is not configured (/api/auth/forgot-password).';
+        return;
+      }
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Sending...';
+      try {
+        const res = await fetch(`${NAYA_SETU_CONFIG.API_BASE_URL}/api/auth/forgot-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: fEmail })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || 'Failed to send reset link.');
+        fMsg.className = 'mt-2 text-xs font-medium text-emerald-600';
+        fMsg.textContent = data.message || 'Password reset link sent to your email.';
+      } catch (err) {
+        fMsg.className = 'mt-2 text-xs font-medium text-red-600';
+        fMsg.textContent = err.message || 'Could not send reset link.';
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send Reset Link';
+      }
+    });
+
+    // AI Assistant Language Sync (EN / HI)
+    function applyAiLang(lang) {
+      const activeLang = lang === 'hi' ? 'hi' : 'en';
+      try { localStorage.setItem('nayaSetuLang', activeLang); } catch (e) {}
+      document.querySelectorAll('.ai-lang-btn').forEach(btn => {
+        const isSel = btn.dataset.aiLang === activeLang;
+        btn.className = isSel
+          ? 'ai-lang-btn px-2.5 py-1 rounded-md text-xs font-bold bg-navy-800 text-white transition-all'
+          : 'ai-lang-btn px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-navy-900 transition-all';
+      });
+    }
+    (function initAiLang() {
+      let savedLang = 'en';
+      try { savedLang = localStorage.getItem('nayaSetuLang') || 'en'; } catch (e) {}
+      applyAiLang(savedLang);
+    })();
+    document.querySelectorAll('.ai-lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyAiLang(btn.dataset.aiLang));
+    });
+  </script>
+
+
+</body></html>
