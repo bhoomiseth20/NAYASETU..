@@ -43,12 +43,8 @@ NyayaSetu/
 ## Run Locally
 1. Clone the repository.
 2. Open the folder in VS Code.
-3. Run `index.html` using Live Server.
-
-## Backend
-API: `https://nyayasetu-zyr1.onrender.com`
-
-## Project Details
+3. Run `index.html` using Live Servers                                                                                                                                                   
+ ## Project Details
 - **Domain:** AI & Web Development
 - **Type:** B.Tech CSE Minor Project
 
